@@ -1,0 +1,26 @@
+# File hasil kompilasi & binary
+*.o
+*.obj
+*.out
+*.exe
+a.out
+app
+main
+build/
+bin/
+
+# File debug & memory profiling (Valgrind / GDB / AddressSanitizer)
+*.dSYM/
+*.gcov
+*.gcda
+*.gcno
+vgcore.*
+core
+
+# Konfigurasi IDE, editor lokal, & sistem operasi
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db

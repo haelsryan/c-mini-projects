@@ -1,5 +1,9 @@
 #include <stdio.h>
-#include <stdbool.h>
+
+void clearBuffer(void) {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
 
 void printMenu () {
     printf("--  Kalkulator CLI --\n");
@@ -13,18 +17,25 @@ void printMenu () {
     printf("0. Keluar\n");
 }
 
-int main () {
-    int pilihan;
+void prosesAritmatika(int pilihan) {
     double a, b;
-    do {
-        printMenu();
-        printf("Silahkan pilih operasi : ");
-        scanf("%d", &pilihan);
-        printf("Masukkan angka pertama : ");
-        scanf("%d", &a);
-        printf("Masukkan angka kedua : ");
-        scanf("%d", &b);
-        switch (pilihan) {
+
+    printf("Masukkan angka pertama : ");
+    if(scanf("%lf", &a) != 1) {
+        printf("Input tidak valid! Harus berupa angka.\n");
+        clearBuffer();
+        return;
+    }
+
+    printf("Masukkan angka kedua : ");
+    if(scanf("%lf", &b) != 1) {
+        printf("Input tidak valid! Harus berupa angka.\n");
+        clearBuffer();
+        return;
+    }
+    clearBuffer();
+
+    switch (pilihan) {
         case 1:
             printf("Hasil : %.2f\n", a + b);
             break;
@@ -35,13 +46,46 @@ int main () {
             printf("Hasil : %.2f\n", a * b);
             break;
         case 4:
-            printf("Hasil : %.2f\n", a / b);
+            if (b == 0) {
+                printf("Pembagi tidak boleh 0 !\n");
+            } else {
+                printf("Hasil : %.2f\n", a / b);
+            }     
             break;
         default:
-            printf("Operasi tidak valid.");
+            printf("Operasi tidak valid.\n");
+            break;
+    }
+}
+
+int main () {
+    int pilihan;
+
+    do {
+        printMenu();
+        printf("Silahkan pilih operasi : ");
+
+        if(scanf("%d", &pilihan) != 1) {
+            printf("Input tidak valid! Masukkan angka 0-4.\n");
+            clearBuffer();
+            pilihan = -1;
+            continue;
+        }
+        clearBuffer();
+
+        if (pilihan == 0) {
+            printf("Terima kasih telah menggunakan program kalkulator ini.\n");
             break;
         }
-     } while (pilihan != 0);
+
+        if (pilihan < 1 || pilihan > 4) {
+            printf("Pilihan tidak valid. Silahkan pilih operasi yang tersedia.\n");
+            continue;
+        }
+
+        prosesAritmatika(pilihan);
+
+    } while (pilihan != 0);
 
     return 0;
 }
